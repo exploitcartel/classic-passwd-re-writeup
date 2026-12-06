@@ -27,7 +27,7 @@ No debugger or execution was needed to find the logic: everything was recovered 
 | Structure | `main()` calls `vuln()` (login check), then `gfl()` ("Get FLag") |
 | Username | `AGB6js5d9dkG7`, hidden as a **stack string** built from `mov` immediates |
 | Flag logic | Nested decoy loop that prints only for `i = 0x638a78` and `j = 0x2130` |
-| Flag | `[REDACTED]` (the two numbers printed back to back) |
+| Flag | `THM{65235128496}` (the two numbers printed back to back) |
 
 ## 📑 Table of contents
 
@@ -102,7 +102,7 @@ for (i = 0x52c8d5; i <= 0x77d088; i++) {
     if (i != 0x638a78) continue;       // only this i matters
     for (j = 0x1474; j <= 0x270e; j++) {
         if (j == 0x2130) {             // only this j matters
-            printf("<flag-prefix>{%d%d}", i, j);
+            printf("THM{%d%d}", i, j);
             exit(0);
         }
     }
@@ -118,7 +118,7 @@ Reading the two comparison immediates directly off the disassembly:
 | `i` | `0x638a78` | 6523512 |
 | `j` | `0x2130` | 8496 |
 
-The format string at `0x203d` is `"<prefix>{%d%d}"`, so the two decimals are printed back to back with no separator. The flag is `[REDACTED]`.
+The format string at `0x203d` is `"THM{%d%d}"`, so the two decimals are printed back to back with no separator. The flag is `THM{65235128496}`.
 
 ![gfl flag loop](images/03-gfl-flag-loop.png)
 
@@ -130,7 +130,7 @@ Running the binary once with the recovered username confirms the whole chain:
 echo "AGB6js5d9dkG7" | ./challenge.elf
 Insert your username:
 Welcome
-[flag printed]
+THM{65235128496}
 ```
 
 ![verify run](images/04-verify-run.png)
